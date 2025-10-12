@@ -9,7 +9,7 @@ public class PauseMenu : MonoBehaviour
     
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        
     }
 
     void Update()

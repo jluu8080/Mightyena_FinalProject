@@ -10,7 +10,7 @@ public class PauseManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.M))
+        if (Input.GetKeyDown(KeyCode.P))
         {
 
             if (isPaused)
@@ -40,8 +40,6 @@ public class PauseManager : MonoBehaviour
         Time.timeScale = 0f;
         isPaused = true;
     }
-
-
 
     public void RestartGame()
     {
