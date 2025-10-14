@@ -24,15 +24,19 @@ public class PlayerMovement : MonoBehaviour
         //Get Horizontal input & rotate the player
         float horizontalInpput = Input.GetAxis("Horizontal");
         float deltaRotation = horizontalInpput * rotateSpeed * Time.deltaTime;
+        
         yaw += deltaRotation;
+
         transform.eulerAngles = new Vector3(0, yaw, 0);
 
         //Get vertical Input & move the player forward/backward
         float verticalInput = Input.GetAxis("Vertical");
         verticalInput *= inputMultipler;
+
         float speed01 = Mathf.Clamp01(verticalInput);
         animator.SetFloat("Speed", speed01);
 
+        transform.position += transform.forward * verticalInput * Time.deltaTime * 15f; // tweak #f for speed, this line literally moves the character forcefully via code.
     }
 
     void ChangeInputMultiplier()
@@ -79,10 +83,10 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    /*
     void OnAnimatorMove()
     {
         transform.position += animator.deltaPosition;
         // Rotation is handled in Update() for more responsive turning
-
-    }
+    }*/
 }
