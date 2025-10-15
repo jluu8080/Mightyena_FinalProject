@@ -7,12 +7,12 @@ public class ShopScript : MonoBehaviour
     public GameObject sellMenuUI;
     public GameObject toolsMenuUI;
     public GameObject animalsMenuUI;
+    public GameObject cropsAmountUI;
     private bool shopOpen = false;
     private bool sellOpen = false;
     private bool toolsOpen = false;
     private bool penOpen = false;
 
-    // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -38,7 +38,7 @@ public class ShopScript : MonoBehaviour
             else
                 OpenTools();
         }
-        
+
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             if (penOpen)
@@ -51,6 +51,7 @@ public class ShopScript : MonoBehaviour
     public void CloseShop()
     {
         shopMenuUI.SetActive(false);
+        cropsAmountUI.SetActive(false);
         Time.timeScale = 1f;
         shopOpen = false;
     }
@@ -58,6 +59,7 @@ public class ShopScript : MonoBehaviour
     public void OpenShop()
     {
         shopMenuUI.SetActive(true);
+        cropsAmountUI.SetActive(true);
         Time.timeScale = 0f;
         shopOpen = true;
     }
@@ -65,6 +67,7 @@ public class ShopScript : MonoBehaviour
     public void CloseSell()
     {
         sellMenuUI.SetActive(false);
+        cropsAmountUI.SetActive(false);
         Time.timeScale = 1f;
         sellOpen = false;
     }
@@ -72,6 +75,7 @@ public class ShopScript : MonoBehaviour
     public void OpenSell()
     {
         sellMenuUI.SetActive(true);
+        cropsAmountUI.SetActive(true);
         Time.timeScale = 0f;
         sellOpen = true;
     }
