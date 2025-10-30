@@ -31,6 +31,7 @@ public class Plot_Array : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Pulling up the plant menu
         if (Input.GetKeyDown(KeyCode.P))
         {
             bool isActive = plantMenu.activeSelf;
