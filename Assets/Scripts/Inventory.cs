@@ -1,97 +1,30 @@
 using UnityEngine;
-
+using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour
 {
-    //public [][2] cropList
+    public CropData CD;
+    public List<Item> inventory = new List<Item>();
 
-    public class Carrot
-    {
-        public GameObject carrot;
-
-        public float growthLength = 0.10f; //Growth length per seconds for right now.
-        public int growthTime = 0; //In seconds
-
-        public int harvestAmount = 3; //Amount given when harvested
-        public int sellPrice = 10; //How much the crop is worth
-
-        public int inventoryAmount = 0; //How much does the player have of this crop.
-
-
-        public Carrot(GameObject c)
-        {
-            carrot = c;
-        }
-
-
-        public int getHarvestAmount()
-        {
-            return harvestAmount;
-        }
-
-        public int getSellPrice()
-        {
-            return sellPrice;
-        }
-
-        public float getGrowthLength()
-        {
-            return growthLength;
-        }
-
-        public int getGrowthTime()
-        {
-            return growthTime;
-        }
-
-        public int getInventoryAmount()
-        {
-            return inventoryAmount;
-        }
-    }
-
-    public class Corn
-    {
-        public GameObject corn;
-        public float growthLength = 0.10f;
-        public int growthTime = 0; //In seconds
-
-        public int harvestAmount = 10; //Har
-        public int inventoryAmount = 0;
-    }
-
-    public class Eggplant
-    {
-        public GameObject eggplant;
-        public float growthLength = 0.10f;
-        public int growthTime = 0; //In seconds
-
-        public int harvestAmount = 8; //Amount given during harvest
-    }
-
-    public class Turnip
-    {
-        public GameObject turnip;
-        public float growthLength = 0.10f;
-        public int growthTime = 0; //In seconds
-
-        public int harvestAmount = 12; //Amount given during harvest
-    }
-
-    public class Tomato
-    {
-        public GameObject tomato;
-        public float growthLength = 0.10f;
-        public int growthTime = 0; //In seconds
-
-        public int harvestAmount = 20; //Amount given during harvest
-    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        inventory.Add(CD.Carrot);
+        inventory.Add(CD.Corn);
+        inventory.Add(CD.Eggplant);
+        inventory.Add(CD.Tomato);
+        inventory.Add(CD.Turnip);
+
+        //Testing Code
+        inventory[0].setInventoryAmount(2); //Setting Corn Amount to 2
+        Debug.Log(inventory[0].getInventoryAmount()); 
         
+
     }
+
+
+        
 
     // Update is called once per frame
     void Update()
