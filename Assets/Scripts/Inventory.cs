@@ -3,11 +3,11 @@ using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour
 {
-    public CropData CD;
+    //public CropData CD;
     public ItemData ID;
     public List<Item> inventory = new List<Item>();
 
-
+    /*
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,4 +32,5 @@ public class Inventory : MonoBehaviour
     {
         
     }
+    */
 }
