@@ -7,11 +7,11 @@ public class Inventory : MonoBehaviour
     public ItemData ID;
     public List<Item> inventory = new List<Item>();
 
-    /*
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        inventory.Add(CD.Carrot);
+        /*inventory.Add(CD.Carrot);
         inventory.Add(CD.Corn);
         inventory.Add(CD.Eggplant);
         inventory.Add(CD.Tomato);
@@ -22,7 +22,7 @@ public class Inventory : MonoBehaviour
         //Testing Code
         inventory[0].setInventoryAmount(2); //Setting Corn Amount to 2
         Debug.Log(inventory[0].getInventoryAmount()); 
-        
+        */
 
     }
    
@@ -32,5 +32,5 @@ public class Inventory : MonoBehaviour
     {
         
     }
-    */
+   
 }
