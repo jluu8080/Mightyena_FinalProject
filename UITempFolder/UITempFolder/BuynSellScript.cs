@@ -26,7 +26,7 @@ public class BuynSellScript : MonoBehaviour
         {
             money -= 12;
             moneyText.text = money.ToString();
-            
+
             carrot += 1;
             carrotAmount.text = carrot.ToString();
         }
