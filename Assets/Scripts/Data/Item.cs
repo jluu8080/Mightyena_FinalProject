@@ -7,12 +7,12 @@ public class Item
 
     public string itemName;
 
-    public bool isCrop;
-    public int growthTime;
-    public float growthLength;
-    public int harvestAmount;
+    public bool isCrop = false;
+    public int growthTime = 0;
+    public float growthLength = 0;
+    public int harvestAmount = 0;
 
-    public int inventoryAmount;
+    public int inventoryAmount = 0;
 
 
 
