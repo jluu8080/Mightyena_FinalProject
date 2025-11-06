@@ -3193,9 +3193,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7092227212472447029}
   - component: {fileID: 6890859231835518481}
-  - component: {fileID: 4725857023805688627}
   - component: {fileID: 9021219323132696804}
+  - component: {fileID: 8277210848340116912}
   - component: {fileID: 7034990348801847783}
+  - component: {fileID: 6430638042231910510}
   m_Layer: 0
   m_Name: Field_Manager
   m_TagString: Untagged
@@ -3231,8 +3232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 395936aec20162e4ea1ef7b4af4ae2b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  plantingMenu: {fileID: 1910244527090418863}
-  inv: {fileID: 4725857023805688627}
+  inv: {fileID: 6430638042231910510}
   Index: 0
   cropSelectionIndex: 0
   PlotStart: 0
@@ -3245,20 +3245,6 @@ MonoBehaviour:
   cropButtonList: []
   fillFieldButtonParent: {fileID: 4788710126473948358}
   fillFieldButtonList: []
---- !u!114 &4725857023805688627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1910244527090418863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18556ea76dde708408bec3010df5890d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CD: {fileID: 9021219323132696804}
-  inventory: []
 --- !u!114 &9021219323132696804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3311,6 +3297,26 @@ MonoBehaviour:
     growthLength: 0
     harvestAmount: 0
     inventoryAmount: 0
+--- !u!114 &8277210848340116912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910244527090418863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0225fda223e5cf41ac89c000570bb8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Money:
+    Object: {fileID: 0}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0
 --- !u!114 &7034990348801847783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3324,6 +3330,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   plantingMenu: {fileID: 8185677397892421910}
+--- !u!114 &6430638042231910510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1910244527090418863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa466bd78e93ed844b2f6260b12b4d15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CD: {fileID: 9021219323132696804}
+  ID: {fileID: 8277210848340116912}
+  inventory: []
 --- !u!1 &1969107783813335692
 GameObject:
   m_ObjectHideFlags: 0
