@@ -7,10 +7,12 @@ public class BuynSellScript : MonoBehaviour
     public TextMeshProUGUI carrotAmount;
     public TextMeshProUGUI potatoAmount;
     public TextMeshProUGUI wheatAmount;
+    public GameObject animalPrefab;
     private int money;
     private int carrot;
     private int potato;
     private int wheat;
+    private int animal;
     void Start()
     {
         money = 100;
@@ -32,7 +34,7 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("Not Enough Money for Carrot");
         }
     }
 
@@ -48,7 +50,7 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("Not Enough Money for Potato");
         }
     }
 
@@ -64,7 +66,25 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("Not Enough Money for Wheat");
+        }
+    }
+
+    public void BuyAnimal()
+    {
+        if (money >= 12)
+        {
+            money -= 12;
+            moneyText.text = money.ToString();
+
+            animal += 1;
+            //Animal count text not added yet
+            //animalAmount.text = animal.ToString();
+            Instantiate(animalPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            print("Not Enough Money for Animal");
         }
     }
 
@@ -80,7 +100,7 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("No carrot to sell");
         }
     }
 
@@ -96,7 +116,7 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("No potato to sell");
         }
     }
 
@@ -112,7 +132,7 @@ public class BuynSellScript : MonoBehaviour
         }
         else
         {
-            print("Not Enough Money");
+            print("No wheat to sell");
         }
     } 
 }
