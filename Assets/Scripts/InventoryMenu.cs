@@ -36,6 +36,7 @@ public class InventoryMenu : MonoBehaviour
         {
             bool isActive = inventoryMenu.activeSelf;
             inventoryMenu.SetActive(!isActive);
+            RefreshUI();
 
         }
     }

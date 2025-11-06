@@ -20,8 +20,8 @@ public class Inventory : MonoBehaviour
         inventory.Add(ID.Money);
 
         //Testing Code
-        inventory[0].setInventoryAmount(2); //Setting Corn Amount to 2
-        Debug.Log(inventory[0].getInventoryAmount()); 
+        //inventory[0].setInventoryAmount(2); //Setting Corn Amount to 2
+        //Debug.Log(inventory[0].getInventoryAmount()); 
         
 
     }
@@ -30,6 +30,8 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        //Testing Code
+        inventory[0].setInventoryAmount(2); //Setting Corn Amount to 2
+        Debug.Log(inventory[0].getInventoryAmount());
     }
 }
