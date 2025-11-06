@@ -13,6 +13,8 @@ public class ShopScript : MonoBehaviour
     private bool toolsOpen = false;
     private bool penOpen = false;
 
+    private bool isActive = false;
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
@@ -50,60 +52,60 @@ public class ShopScript : MonoBehaviour
 
     public void CloseShop()
     {
-        shopMenuUI.SetActive(false);
-        cropsAmountUI.SetActive(false);
+        shopMenuUI.SetActive(!isActive);
+        cropsAmountUI.SetActive(isActive);
         Time.timeScale = 1f;
         shopOpen = false;
     }
 
     public void OpenShop()
     {
-        shopMenuUI.SetActive(true);
-        cropsAmountUI.SetActive(true);
+        shopMenuUI.SetActive(!isActive);
+        cropsAmountUI.SetActive(!isActive);
         Time.timeScale = 0f;
         shopOpen = true;
     }
 
     public void CloseSell()
     {
-        sellMenuUI.SetActive(false);
-        cropsAmountUI.SetActive(false);
+        sellMenuUI.SetActive(!isActive);
+        cropsAmountUI.SetActive(!isActive);
         Time.timeScale = 1f;
         sellOpen = false;
     }
 
     public void OpenSell()
     {
-        sellMenuUI.SetActive(true);
-        cropsAmountUI.SetActive(true);
+        sellMenuUI.SetActive(!isActive);
+        cropsAmountUI.SetActive(!isActive);
         Time.timeScale = 0f;
         sellOpen = true;
     }
 
     public void CloseTools()
     {
-        toolsMenuUI.SetActive(false);
+        toolsMenuUI.SetActive(!isActive);
         Time.timeScale = 1f;
         toolsOpen = false;
     }
 
     public void OpenTools()
     {
-        toolsMenuUI.SetActive(true);
+        toolsMenuUI.SetActive(!isActive);
         Time.timeScale = 0f;
         toolsOpen = true;
     }
 
     public void ClosePen()
     {
-        animalsMenuUI.SetActive(false);
+        animalsMenuUI.SetActive(!isActive);
         Time.timeScale = 1f;
         penOpen = false;
     }
 
     public void OpenPen()
     {
-        animalsMenuUI.SetActive(true);
+        animalsMenuUI.SetActive(!isActive);
         Time.timeScale = 0f;
         penOpen = true;
     }
