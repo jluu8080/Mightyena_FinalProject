@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic; //For Lists
@@ -11,12 +11,13 @@ the "Crop_Buttons" & "Plot_Buttons" Game Objects onto the SCRIPT! so don't forge
 
 public class Plot_Manager : MonoBehaviour
 {
+    //Game Objects
     public InventoryMenu inventoryMenu;
 
     //General Indexes
-    public Inventory inv;
     public int Index; //Might need to make more index variables, gets confusing sometimes.
     public int cropSelectionIndex; //Set to -1 just in-case no crops were selected
+
 
     //Plot Hole Indexes
     public int PlotStart;  //For Plot Columns in the Menu, the starting Index.
@@ -35,6 +36,75 @@ public class Plot_Manager : MonoBehaviour
     public Transform fillFieldButtonParent;
     public List<Button> fillFieldButtonList = new List<Button>();
 
+    //Plot Hole Arrays
+    public GameObject[] cropsPlantedArray = new GameObject[25];
+    private string[] cropsTags  = { "carrotTag", "cornTag", "eggplantTag", "tomatoTag", "turnipTag" }; 
+    public int cropsPlantedIterator = 0;
+    public float timer = 0;
+
+
+    private bool isGrowing = false;
+
+
+    public void StartGrowthCycle()
+    {
+        if (isGrowing) return; // Prevent double-starts
+        isGrowing = true;
+        timer = 0f; // Optional reset
+        Debug.Log("Growth cycle started!");
+    }
+
+
+    void GrowCrops()
+    {
+        for (int i = 0; i < cropsPlantedIterator; i++)
+        {
+            GameObject crop = cropsPlantedArray[i];
+            if (crop == null) continue;
+
+            for (int j = 0; j < cropsTags.Length; j++)
+            {
+                if (crop.CompareTag(cropsTags[j]))
+                {
+                    float growthTime = Inventory.Instance.inventory[j].getGrowthTime();
+                    float growthHeight = Inventory.Instance.inventory[j].getGrowthLength();
+
+                    if (timer <= growthTime)
+                    {
+                        float progress = timer / growthTime;
+
+                        // Move the crop's root transform since it has no child
+                        crop.transform.localPosition = new Vector3(
+                            crop.transform.localPosition.x,
+                            progress * growthHeight,
+                            crop.transform.localPosition.z
+                        );
+                    }
+                    else
+                    {
+                        crop.transform.localPosition = new Vector3(
+                            crop.transform.localPosition.x,
+                            growthHeight,
+                            crop.transform.localPosition.z
+                        );
+                    }
+
+
+                }
+            }
+        }
+    }
+
+
+
+    void Update()
+    {
+        if (isGrowing)
+        {
+            timer += Time.deltaTime;
+            GrowCrops();
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -135,18 +205,30 @@ public class Plot_Manager : MonoBehaviour
         //If no crop is selected, cropSelectionIndex is set to -1 after all the Crop buttons have their Listeners.
 
         //Test Lines
-        //Debug.Log("Inventory Amount: "+ inv.inventory[cropSelectionIndex].getInventoryAmount());
+        //Debug.Log("Inventory Amount: "+ Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount());
         //Debug.Log("Crop Selection Index: " + cropSelectionIndex);
 
-        if (cropSelectionIndex != -1 && inv.inventory[cropSelectionIndex].getInventoryAmount() >0)
+        if (cropSelectionIndex != -1 && Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount() >0)
         {
             Debug.Log("Crop Placed..."); //Test Line
 
 
-            int currentCropAmount = inv.inventory[cropSelectionIndex].getInventoryAmount();
-            inv.inventory[cropSelectionIndex].setInventoryAmount(currentCropAmount-1);
+            int currentCropAmount = Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount();
+            Inventory.Instance.inventory[cropSelectionIndex].setInventoryAmount(currentCropAmount-1);
 
-            Instantiate(inv.inventory[cropSelectionIndex].getGameObject(), plotList[0].position, Quaternion.identity); //Quarternion.identity just means no rotation please.
+            Debug.Log("Corn is at: " + Inventory.Instance.inventory[0].getInventoryAmount());
+
+            GameObject crop = Instantiate(
+                Inventory.Instance.inventory[cropSelectionIndex].getGameObject(),
+                plotList[Index].position,
+                Quaternion.identity,
+                plotList[Index]   // parent to the plot
+            );
+
+            // store the crop and advance the counter
+            cropsPlantedArray[cropsPlantedIterator] = crop;
+            cropsPlantedIterator++;
+
 
             inventoryMenu.RefreshUI();
         }
@@ -171,8 +253,8 @@ public class Plot_Manager : MonoBehaviour
         //Testing Code
         /*
         Debug.Log("Index of Button: " + cropSelectionIndex);
-        Debug.Log("Inventory Index: " + inv.inventory[cropSelectionIndex].getInventoryAmount());
-        Debug.Log(inv.inventory[cropSelectionIndex].getItemName() + " Selected...");
+        Debug.Log("Inventory Index: " + Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount());
+        Debug.Log(Inventory.Instance.inventory[cropSelectionIndex].getItemName() + " Selected...");
         */
 
 
@@ -182,7 +264,7 @@ public class Plot_Manager : MonoBehaviour
     void OnFillFieldButtonClicked(Button b)
     {
         Index = fillFieldButtonList.IndexOf(b); //The Index is also temp.
-        int currentCropAmount = inv.inventory[cropSelectionIndex].getInventoryAmount();
+        int currentCropAmount = Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount();
 
         //Testing Code
         /*
@@ -190,7 +272,7 @@ public class Plot_Manager : MonoBehaviour
         Debug.Log("cropSelectionIndex: " + cropSelectionIndex);
         */
 
-        if (cropSelectionIndex != -1 && inv.inventory[cropSelectionIndex].getInventoryAmount() > 0)
+        if (cropSelectionIndex != -1 && Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount() > 0)
         {
             //Test Code
             Debug.Log("Crop Placed...");
@@ -210,14 +292,22 @@ public class Plot_Manager : MonoBehaviour
             //Plants all the crops within a column or the entire field
             for (int i = PlotStart; i <= PlotEnd; i++)
             {
-                Debug.Log("Inventory Amount: "+ inv.inventory[cropSelectionIndex].getInventoryAmount()); //Test Line
+                Debug.Log("Inventory Amount: "+ Inventory.Instance.inventory[cropSelectionIndex].getInventoryAmount()); //Test Line
                 Debug.Log("Crop Selection Index: " + cropSelectionIndex); //Test Line
 
                 if (currentCropAmount !=0)
                 {
                     currentCropAmount -= 1;
-                    inv.inventory[cropSelectionIndex].setInventoryAmount(currentCropAmount);
-                    Instantiate(inv.inventory[cropSelectionIndex].getGameObject(), plotList[i].position, Quaternion.identity); //Quarternion.identity just means no rotation please.
+                    Inventory.Instance.inventory[cropSelectionIndex].setInventoryAmount(currentCropAmount);
+                    GameObject crop = Instantiate(
+                        Inventory.Instance.inventory[cropSelectionIndex].getGameObject(),
+                        plotList[i].position,
+                        Quaternion.identity,
+                        plotList[i]   // parent each crop to its own plot
+                    );
+                    cropsPlantedArray[cropsPlantedIterator] = crop;
+                    cropsPlantedIterator++;
+
                 }
                 else
                 {

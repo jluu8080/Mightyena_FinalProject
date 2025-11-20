@@ -16,8 +16,8 @@ public class CropData : MonoBehaviour
         Carrot.inventoryAmount = 0;
 
         Carrot.isCrop = true;
-        Carrot.growthTime = 5;//in Seconds
-        Carrot.growthLength = 0.10f;
+        Carrot.growthTime = 5f;//in Seconds
+        Carrot.growthLength = 1f;
         Carrot.harvestAmount = 5;
         //----------------------------------
 
@@ -29,8 +29,8 @@ public class CropData : MonoBehaviour
         Corn.inventoryAmount = 0;
 
         Corn.isCrop = true;
-        Corn.growthTime = 10;
-        Corn.growthLength = 0.10f;
+        Corn.growthTime = 10f;
+        Corn.growthLength = 1f;
         Corn.harvestAmount = 10;
         //----------------------------------
 
@@ -42,8 +42,8 @@ public class CropData : MonoBehaviour
         Eggplant.inventoryAmount = 0;
 
         Eggplant.isCrop = true;
-        Eggplant.growthTime = 15;
-        Eggplant.growthLength = 0.10f;
+        Eggplant.growthTime = 15f;
+        Eggplant.growthLength = 1f;
         Eggplant.harvestAmount = 15;
         //----------------------------------
 
@@ -55,8 +55,8 @@ public class CropData : MonoBehaviour
         Tomato.inventoryAmount = 0;
 
         Tomato.isCrop = true;
-        Tomato.growthTime = 10;
-        Tomato.growthLength = 0.10f;
+        Tomato.growthTime = 10f;
+        Tomato.growthLength = 1f;
         Tomato.harvestAmount = 20;
         //----------------------------------
 
@@ -67,8 +67,8 @@ public class CropData : MonoBehaviour
         Turnip.inventoryAmount = 0;
 
         Turnip.isCrop = true;
-        Turnip.growthTime = 5;
-        Turnip.growthLength = 0.05f;
+        Turnip.growthTime = 5f;
+        Turnip.growthLength = 1f;
         Turnip.harvestAmount = 8;
         //----------------------------------
     }

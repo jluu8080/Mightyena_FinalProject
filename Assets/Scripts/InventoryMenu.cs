@@ -5,7 +5,7 @@ using TMPro;
 public class InventoryMenu : MonoBehaviour
 {
     //Importing Inventory Script
-    public Inventory INV;
+    //public Inventory INV;
 
     //Inventory Menu Canvas
     public GameObject inventoryMenu;
@@ -35,8 +35,8 @@ public class InventoryMenu : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.I))
         {
             bool isActive = inventoryMenu.activeSelf;
-            inventoryMenu.SetActive(!isActive);
             RefreshUI();
+            inventoryMenu.SetActive(!isActive);
 
         }
     }
@@ -44,24 +44,26 @@ public class InventoryMenu : MonoBehaviour
    
     public void RefreshUI()
     {
+        Debug.Log("I ran");
+        Debug.Log(Inventory.Instance.inventory[0].getInventoryAmount().ToString());
 
         //Grabs Current Amount of Money
-        moneyText.text = "$" + (INV.inventory[5].getInventoryAmount()).ToString();
+        moneyText.text = "$" + (Inventory.Instance.inventory[5].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Carrots
-        carrotAmountText.text = (INV.inventory[0].getInventoryAmount()).ToString();
+        carrotAmountText.text = (Inventory.Instance.inventory[0].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Corn
-        cornAmountText.text = (INV.inventory[1].getInventoryAmount()).ToString();
+        cornAmountText.text = (Inventory.Instance.inventory[1].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Eggplants
-        eggplantAmountText.text = (INV.inventory[2].getInventoryAmount()).ToString();
+        eggplantAmountText.text = (Inventory.Instance.inventory[2].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Tomato
-        tomatoAmountText.text = (INV.inventory[3].getInventoryAmount()).ToString();
+        tomatoAmountText.text = (Inventory.Instance.inventory[3].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Turnips
-        turnipAmountText.text = (INV.inventory[4].getInventoryAmount()).ToString();
+        turnipAmountText.text = (Inventory.Instance.inventory[4].getInventoryAmount()).ToString();
 
 
     }

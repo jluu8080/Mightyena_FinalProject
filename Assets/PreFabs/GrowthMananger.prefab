@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9069082210822073609
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1371413997276060851}
+  - component: {fileID: 1155836196235544712}
+  m_Layer: 0
+  m_Name: GrowthMananger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1371413997276060851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9069082210822073609}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8388326, y: -4.100635, z: -22.035757}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1155836196235544712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9069082210822073609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea6fd867dd087214581f9e04e6d29b5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Carrot:
+    Object: {fileID: 982329182029809137, guid: 13a42b1378b80f64ebca84431a77977e, type: 3}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0
+  Corn:
+    Object: {fileID: 7540738824942638169, guid: eb411248f16b69f43bd65679d9d2b96f, type: 3}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0
+  Eggplant:
+    Object: {fileID: 6510462620491029337, guid: 83cbb7d2df46e4a4a8181c7575a8721e, type: 3}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0
+  Tomato:
+    Object: {fileID: 4741124288663408401, guid: afe743d1411da49488d2df54789224d0, type: 3}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0
+  Turnip:
+    Object: {fileID: 2096426968900376430, guid: 2146fd7da457b16429904871f8dc1a68, type: 3}
+    itemName: 
+    isCrop: 0
+    growthTime: 0
+    growthLength: 0
+    harvestAmount: 0
+    inventoryAmount: 0

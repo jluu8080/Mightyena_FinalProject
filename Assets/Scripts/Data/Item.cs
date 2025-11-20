@@ -8,8 +8,8 @@ public class Item
     public string itemName;
 
     public bool isCrop = false;
-    public int growthTime = 0;
-    public float growthLength = 0;
+    public float growthTime = 0f;
+    public float growthLength = 0f;
     public int harvestAmount = 0;
 
     public int inventoryAmount = 0;
@@ -26,16 +26,16 @@ public class Item
         isCrop = c;
     }
 
-    public void setGrowthTime(int time)
+    public void setGrowthTime(float time)
     {
         growthTime = time;
     }
 
-    public void setGrowthLength(int length)
+    public void setGrowthLength(float length)
     {
         growthTime = length;
     }
-
+    
     public void setHarvestAmount(int amount)
     {
         harvestAmount = amount;
@@ -61,7 +61,7 @@ public class Item
         return isCrop;
     }
 
-    public int getGrowthTime()
+    public float getGrowthTime()
     {
         return growthTime;
     }

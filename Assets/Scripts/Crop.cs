@@ -7,7 +7,7 @@ public class Crop : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartCoroutine(Grow());
+        //StartCoroutine(Grow());
     }
 
     // Update is called once per frame
@@ -16,9 +16,9 @@ public class Crop : MonoBehaviour
         
     }
 
-    IEnumerator Grow()
+   /* IEnumerator Grow()
     {
         // Other logic here set up the position of the crop
         yield return new WaitForSeconds(growthTime);
-    }
+    */
 }
