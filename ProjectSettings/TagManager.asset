@@ -7,6 +7,11 @@ TagManager:
   - PlantPrefabs
   - FieldHandler
   - Field
+  - carrotTag
+  - cornTag
+  - eggplantTag
+  - tomatoTag
+  - turnipTag
   layers:
   - Default
   - TransparentFX

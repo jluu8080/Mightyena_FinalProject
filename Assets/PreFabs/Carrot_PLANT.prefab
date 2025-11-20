@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 955111675664447347}
   m_Layer: 0
   m_Name: Carrot_PLANT
-  m_TagString: Untagged
+  m_TagString: carrotTag
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
