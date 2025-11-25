@@ -3,17 +3,22 @@ using TMPro;
 
 public class BuynSellScript : MonoBehaviour
 {
+    
     public TextMeshProUGUI moneyText;
     public TextMeshProUGUI carrotAmount;
     public TextMeshProUGUI potatoAmount;
     public TextMeshProUGUI wheatAmount;
+
     private int money;
-    private int carrot;
-    private int potato;
-    private int wheat;
+    private int carrot = 0;
+    private int potato = 0;
+    private int wheat = 0;
+
+
     void Start()
     {
-        money = 100;
+        money = Inventory.Instance.inventory[5].getInventoryAmount();
+        //money = 100;
         moneyText.text = money.ToString();
         carrotAmount.text = carrot.ToString();
         potatoAmount.text = potato.ToString();
@@ -24,15 +29,20 @@ public class BuynSellScript : MonoBehaviour
     {
         if (money >= 12)
         {
-            money -= 12;
-            moneyText.text = money.ToString();
+            money -= 12; //Adjust via Subtracting $12
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
 
+            
             carrot += 1;
             carrotAmount.text = carrot.ToString();
+
+            Debug.Log("Money Amount: " + Inventory.Instance.inventory[5].getInventoryAmount());
         }
         else
         {
             print("Not Enough Money");
+            Debug.Log(money);
         }
     }
 

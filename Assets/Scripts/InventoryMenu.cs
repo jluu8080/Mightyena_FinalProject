@@ -45,7 +45,7 @@ public class InventoryMenu : MonoBehaviour
     public void RefreshUI()
     {
         Debug.Log("I ran");
-        Debug.Log(Inventory.Instance.inventory[0].getInventoryAmount().ToString());
+        Debug.Log(Inventory.Instance.inventory[1].getInventoryAmount().ToString());
 
         //Grabs Current Amount of Money
         moneyText.text = "$" + (Inventory.Instance.inventory[5].getInventoryAmount()).ToString();
