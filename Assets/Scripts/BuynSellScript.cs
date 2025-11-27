@@ -7,13 +7,13 @@ public class BuynSellScript : MonoBehaviour
     public TextMeshProUGUI carrotAmount;
     public TextMeshProUGUI potatoAmount;
     public TextMeshProUGUI wheatAmount;
-    private int money;
+    public int money;
     private int carrot;
     private int potato;
     private int wheat;
     void Start()
     {
-        money = 100;
+        money = 250;
         moneyText.text = money.ToString();
         carrotAmount.text = carrot.ToString();
         potatoAmount.text = potato.ToString();
