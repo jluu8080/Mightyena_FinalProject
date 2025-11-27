@@ -26,6 +26,7 @@ public class BuynSellScript : MonoBehaviour
     {   
         //Giving Variables their values
         money = Inventory.Instance.inventory[5].getInventoryAmount();
+
         carrot = Inventory.Instance.inventory[0].getInventoryAmount();
         corn = Inventory.Instance.inventory[1].getInventoryAmount();
         eggplant = Inventory.Instance.inventory[2].getInventoryAmount();
@@ -134,8 +135,8 @@ public class BuynSellScript : MonoBehaviour
             moneyText.text = money.ToString(); //Set the text for UI
             
             //Updates Carrots Amount
-            corn += 1;
-            Inventory.Instance.inventory[0].setInventoryAmount(corn);
+            corn -= 1;
+            Inventory.Instance.inventory[1].setInventoryAmount(corn);
             cornTXT.text = corn.ToString();
         }
         else
@@ -155,7 +156,7 @@ public class BuynSellScript : MonoBehaviour
             
             //Updates Carrots Amount
             eggplant -= 1;
-            Inventory.Instance.inventory[0].setInventoryAmount(eggplant);
+            Inventory.Instance.inventory[2].setInventoryAmount(eggplant);
             eggplantTXT.text = eggplant.ToString();
         }
         else
