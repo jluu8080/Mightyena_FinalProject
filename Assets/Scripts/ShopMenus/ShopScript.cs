@@ -8,6 +8,7 @@ public class ShopScript : MonoBehaviour
     public GameObject toolsMenuUI;
     public GameObject animalsMenuUI;
     public GameObject cropsAmountUI;
+    
     private bool shopOpen = false;
     private bool sellOpen = false;
     private bool toolsOpen = false;

@@ -33,29 +33,7 @@ public class Inventory : MonoBehaviour
 
         //Items
         inventory.Add(ID.Money);//Index 5
-
-        //Testing Code
-        inventory[0].setInventoryAmount(5); //Setting Carrots Amount to 5
-        Debug.Log(inventory[0].getInventoryAmount());
-
-        inventory[1].setInventoryAmount(5); //Setting Corn Amount to 5
-        Debug.Log(inventory[1].getInventoryAmount());
-
-        inventory[2].setInventoryAmount(5); //Setting Eggplant Amount to 5
-        Debug.Log(inventory[2].getInventoryAmount());
-
-        inventory[3].setInventoryAmount(5); //Setting Tomato Amount to 5
-        Debug.Log(inventory[3].getInventoryAmount());
-
-        inventory[4].setInventoryAmount(5); //Setting Turnip Amount to 5
-        Debug.Log(inventory[4].getInventoryAmount());
-
-        inventory[5].setInventoryAmount(100); //Setting Money Amount to 
-        Debug.Log(inventory[5].getInventoryAmount());
-
     }
-   
-
     /*
     // Update is called once per frame
     void Update()
