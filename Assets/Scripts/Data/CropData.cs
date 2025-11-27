@@ -2,18 +2,19 @@ using UnityEngine;
 
 public class CropData : MonoBehaviour
 {
-    public Item Carrot;
-    public Item Corn;
-    public Item Eggplant;
-    public Item Tomato;
-    public Item Turnip;
+    //Crops are listed in order in which they're listed in the InventoryList
+    public Item Carrot;  //Index 0
+    public Item Corn;    //Index 1
+    public Item Eggplant; //Index 2
+    public Item Tomato;  //Index 3
+    public Item Turnip;  //Index 4
 
     private void Awake() //Runs once when Game is runned
     {
 
         //Carrot Object Definition---------
         Carrot.itemName = "Carrots";
-        Carrot.inventoryAmount = 0;
+        Carrot.inventoryAmount = 100;
 
         Carrot.isCrop = true;
         Carrot.growthTime = 5f;//in Seconds
@@ -26,7 +27,7 @@ public class CropData : MonoBehaviour
 
         //Corn Object Definition------------
         Corn.itemName = "Corn";
-        Corn.inventoryAmount = 0;
+        Corn.inventoryAmount = 5;
 
         Corn.isCrop = true;
         Corn.growthTime = 10f;
@@ -39,7 +40,7 @@ public class CropData : MonoBehaviour
 
         //Eggplant Object Definition--------
         Eggplant.itemName = "Eggplant";
-        Eggplant.inventoryAmount = 0;
+        Eggplant.inventoryAmount = 5;
 
         Eggplant.isCrop = true;
         Eggplant.growthTime = 15f;
@@ -52,7 +53,7 @@ public class CropData : MonoBehaviour
 
         //Tomato Object Definition----------
         Tomato.itemName = "Tomatoes";
-        Tomato.inventoryAmount = 0;
+        Tomato.inventoryAmount = 5;
 
         Tomato.isCrop = true;
         Tomato.growthTime = 10f;
@@ -64,7 +65,7 @@ public class CropData : MonoBehaviour
 
         //Turnip Object Definition----------
         Turnip.itemName = "Turnip";
-        Turnip.inventoryAmount = 0;
+        Turnip.inventoryAmount = 5;
 
         Turnip.isCrop = true;
         Turnip.growthTime = 5f;

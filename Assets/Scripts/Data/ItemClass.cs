@@ -6,15 +6,12 @@ public class Item
     public GameObject Object;
 
     public string itemName;
-
     public bool isCrop = false;
     public float growthTime = 0f;
     public float growthLength = 0f;
     public int harvestAmount = 0;
 
     public int inventoryAmount = 0;
-
-
 
     public void setItemName(string name)
     {
