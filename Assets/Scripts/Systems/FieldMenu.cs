@@ -24,12 +24,6 @@ public class PlantingMenu : MonoBehaviour
             bool isActive = plantingMenu.activeSelf;
             plantingMenu.SetActive(!isActive);
 
-            if (isActive == true)
-            {
-                plotManager.StartGrowthCycle();
-                Debug.Log("Menu closed — crops start growing!");
-            }
-
         }
     }
 }
