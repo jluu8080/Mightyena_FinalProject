@@ -12,11 +12,16 @@ public class BuynSellScript : MonoBehaviour
     public TextMeshProUGUI carrotTXT;
     public TextMeshProUGUI cornTXT;
     public TextMeshProUGUI eggplantTXT;
+    //public TextMeshProUGUI sheepTXT;
+
+    //Animal//
+    public GameObject sheepPrefab;
 
     //Variables
     private int carrot;
     private int corn;
     private int eggplant;
+    private int sheep;
     
     //private int tomato = Inventory.Instance.inventory[3].getInventoryAmount();
     //private int turnip = Inventory.Instance.inventory[4].getInventoryAmount();
@@ -102,6 +107,28 @@ public class BuynSellScript : MonoBehaviour
         else
         {
             print("Not Enough Money");
+        }
+    }
+
+    public void BuySheep()
+    {
+        if (money >= 12)
+        {
+            //Updates Money
+            money -= 12; //Adjust via Subtracting $12
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            
+            //Updates Sheep Amount
+            sheep += 1;
+            Inventory.Instance.inventory[3].setInventoryAmount(sheep);
+            //sheepTXT.text = sheep.ToString();
+            Instantiate(sheepPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            print("Not Enough Money");
+            //Debug.Log("Money: " + money);
         }
     }
 
