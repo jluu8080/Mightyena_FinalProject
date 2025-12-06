@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-
+using TMPro;
 
 
 public class FieldBuyingScript : MonoBehaviour
@@ -9,7 +9,7 @@ public class FieldBuyingScript : MonoBehaviour
     public GameObject Field;        //Field
     public GameObject FieldHandler; //Field Handler object for fields, determines active
     private bool inRange = false;   //If player is in range of the farms
-
+    public TextMeshProUGUI MoneyText;
     
 
     /// <summary>
@@ -69,13 +69,18 @@ public class FieldBuyingScript : MonoBehaviour
             {
                 if (!Field.activeInHierarchy)
                 {
-                    if (GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money >= 50) //get money from buynsell script and check if player has more that 50
+                    if (Inventory.Instance.inventory[5].getInventoryAmount() >= 50) //get money from buynsell script and check if player has more that 50
                     {
                         Debug.Log("e key was pressed"); //Debug
                         Field.SetActive(true);          //Activate Children
                         FieldHandler.SetActive(true);   //Activate Children
-                        GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money -= 50; //update money 
-                        GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().moneyText.text = GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money.ToString(); //update text
+
+                        //Subtracting 50 dollars to buy land & updating Player's Money
+                        int money = Inventory.Instance.inventory[5].getInventoryAmount();
+                        Inventory.Instance.inventory[5].setInventoryAmount(money -50);
+                        MoneyText.text = Inventory.Instance.inventory[5].getInventoryAmount().ToString();
+                        //GameObject.Find("NPC_Menus_Text_Manager").GetComponent<BuynSellScript>().money -= 50; //update money 
+                        //GameObject.Find("NPC_Menus_Text_Manager").GetComponent<BuynSellScript>().moneyText.text = GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money.ToString(); //update text
                     }
                 }
             }
