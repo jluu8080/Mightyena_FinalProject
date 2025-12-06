@@ -3,101 +3,64 @@ using TMPro;
 
 public class BuynSellScript : MonoBehaviour
 {
-    //Money//
     public TextMeshProUGUI moneyText;
-    private int money;
-
-    //Crops//
-    //TextMesh
-    public TextMeshProUGUI carrotTXT;
-    public TextMeshProUGUI cornTXT;
-    public TextMeshProUGUI eggplantTXT;
-
-    //Variables
+    public TextMeshProUGUI carrotAmount;
+    public TextMeshProUGUI potatoAmount;
+    public TextMeshProUGUI wheatAmount;
+    public int money;
     private int carrot;
-    private int corn;
-    private int eggplant;
-    
-    //private int tomato = Inventory.Instance.inventory[3].getInventoryAmount();
-    //private int turnip = Inventory.Instance.inventory[4].getInventoryAmount();
-
-
+    private int potato;
+    private int wheat;
     void Start()
-    {   
-        //Giving Variables their values
-        money = Inventory.Instance.inventory[5].getInventoryAmount();
-
-        carrot = Inventory.Instance.inventory[0].getInventoryAmount();
-        corn = Inventory.Instance.inventory[1].getInventoryAmount();
-        eggplant = Inventory.Instance.inventory[2].getInventoryAmount();
-
-        //Setting Text to TextMesh Objects
+    {
+        money = 250;
         moneyText.text = money.ToString();
-        
-        carrotTXT.text = carrot.ToString();
-        cornTXT.text = corn.ToString();
-        eggplantTXT.text = eggplant.ToString();
-
-        Debug.Log("Carrot: " + carrot);
-        Debug.Log("Money: " + money);
+        carrotAmount.text = carrot.ToString();
+        potatoAmount.text = potato.ToString();
+        wheatAmount.text = wheat.ToString();
     }
 
     public void BuyCarrot()
     {
         if (money >= 12)
         {
-            //Updates Money
-            money -= 12; //Adjust via Subtracting $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
-            
-            //Updates Carrots Amount
-            carrot += 1;
-            Inventory.Instance.inventory[0].setInventoryAmount(carrot);
-            carrotTXT.text = carrot.ToString();
+            money -= 12;
+            moneyText.text = money.ToString();
 
-            Debug.Log("Money Amount: " + Inventory.Instance.inventory[5].getInventoryAmount()); //Test Code
+            carrot += 1;
+            carrotAmount.text = carrot.ToString();
         }
         else
         {
             print("Not Enough Money");
-            //Debug.Log("Money: " + money);
         }
     }
 
-    public void BuyCorn()
+    public void BuyPotato()
     {
         if (money >= 14)
         {
-            //Updates Money
-            money -= 14; //Adjust via Subtracting $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
+            money -= 14;
+            moneyText.text = money.ToString();
             
-            //Updates Carrots Amount
-            corn += 1;
-            Inventory.Instance.inventory[1].setInventoryAmount(corn);
-            cornTXT.text = corn.ToString();
+            potato += 1;
+            potatoAmount.text = potato.ToString();
         }
         else
         {
-            print("No Enough Money");
+            print("Not Enough Money");
         }
     }
 
-    public void BuyEggplant()
+    public void BuyWheat()
     {
         if (money >= 16)
         {
-            //Updates Money
-            money -= 16; //Adjust via Subtracting $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
-            
-            //Updates Carrots Amount
-            eggplant += 1;
-            Inventory.Instance.inventory[2].setInventoryAmount(eggplant);
-            eggplantTXT.text = eggplant.ToString();
+            money -= 16;
+            moneyText.text = money.ToString();
+
+            wheat += 1;
+            wheatAmount.text = wheat.ToString();
         }
         else
         {
@@ -109,15 +72,11 @@ public class BuynSellScript : MonoBehaviour
     {
         if (carrot > 0)
         {
-            //Updates Money
-            money += 12; //Adjust via Adding $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
-            
-            //Updates Carrots Amount
+            money += 12;
+            moneyText.text = money.ToString();
+
             carrot -= 1;
-            Inventory.Instance.inventory[0].setInventoryAmount(carrot);
-            carrotTXT.text = carrot.ToString();
+            carrotAmount.text = carrot.ToString();
         }
         else
         {
@@ -125,19 +84,15 @@ public class BuynSellScript : MonoBehaviour
         }
     }
 
-    public void SellCorn()
+    public void SellPotato()
     {
-        if (corn > 0)
+        if (potato > 0)
         {
-            //Updates Money
-            money += 14; //Adjust via Subtracting $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
+            money += 14;
+            moneyText.text = money.ToString();
             
-            //Updates Carrots Amount
-            corn -= 1;
-            Inventory.Instance.inventory[1].setInventoryAmount(corn);
-            cornTXT.text = corn.ToString();
+            potato -= 1;
+            potatoAmount.text = potato.ToString();
         }
         else
         {
@@ -145,19 +100,15 @@ public class BuynSellScript : MonoBehaviour
         }
     }
 
-    public void SellEggplant()
+    public void SellWheat()
     {
-        if (eggplant > 0)
+        if (wheat > 0)
         {
-            //Updates Money
-            money += 16; //Adjust via Subtracting $12
-            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
-            moneyText.text = money.ToString(); //Set the text for UI
-            
-            //Updates Carrots Amount
-            eggplant -= 1;
-            Inventory.Instance.inventory[2].setInventoryAmount(eggplant);
-            eggplantTXT.text = eggplant.ToString();
+            money += 16;
+            moneyText.text = money.ToString();
+
+            wheat -= 1;
+            wheatAmount.text = wheat.ToString();
         }
         else
         {

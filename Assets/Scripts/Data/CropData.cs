@@ -17,8 +17,8 @@ public class CropData : MonoBehaviour
         Carrot.inventoryAmount = 100;
 
         Carrot.isCrop = true;
-        Carrot.growthTime = 5f;//in Seconds
-        Carrot.growthLength = 1f;
+        Carrot.growthTime = 14f;//in Seconds
+        Carrot.growthLength = 0.10f;
         Carrot.harvestAmount = 5;
         //----------------------------------
 
