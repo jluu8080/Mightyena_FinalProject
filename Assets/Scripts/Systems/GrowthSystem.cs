@@ -37,10 +37,12 @@ public class GrowthSystem : MonoBehaviour
             {
                 PlantedCrop crop = activeCrops[i];
 
+                //A Method in Planted Crop
                 if (crop.isGrowing(gameTime))
                 {
                     //Destroy(crop.cropObject);
                     activeCrops.RemoveAt(i);
+                    
                 }
                 else
                 {
