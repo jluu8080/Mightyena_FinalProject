@@ -77,8 +77,9 @@ public class FieldBuyingScript : MonoBehaviour
 
                         //Subtracting 50 dollars to buy land & updating Player's Money
                         int money = Inventory.Instance.inventory[5].getInventoryAmount();
-                        Inventory.Instance.inventory[5].setInventoryAmount(money -50);
+                        Inventory.Instance.inventory[5].setInventoryAmount(money - 50);
                         MoneyText.text = Inventory.Instance.inventory[5].getInventoryAmount().ToString();
+                        Debug.Log("I subtracted 50...");
                         //GameObject.Find("NPC_Menus_Text_Manager").GetComponent<BuynSellScript>().money -= 50; //update money 
                         //GameObject.Find("NPC_Menus_Text_Manager").GetComponent<BuynSellScript>().moneyText.text = GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money.ToString(); //update text
                     }
