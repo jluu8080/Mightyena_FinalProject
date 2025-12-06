@@ -10,6 +10,8 @@ public class FieldBuyingScript : MonoBehaviour
     public GameObject FieldHandler; //Field Handler object for fields, determines active
     private bool inRange = false;   //If player is in range of the farms
 
+    
+
     /// <summary>
     /// Function for finding children
     /// </summary>
@@ -33,6 +35,8 @@ public class FieldBuyingScript : MonoBehaviour
 
     void Start()
     {
+        /*private GameObject GetMoney = GameObject.Find("NPC_Seller_Manager");
+        private BuynSell buynSell = GetMoney.GetComponent<BuynSellScript>();*/
 
         thisObject = this.gameObject; 
 
@@ -63,9 +67,17 @@ public class FieldBuyingScript : MonoBehaviour
         {
             if (Input.GetKeyDown("e"))
             {
-                Debug.Log("e key was pressed"); //Debug
-                Field.SetActive(true);          //Activate Children
-                FieldHandler.SetActive(true);   //Activate Children
+                if (!Field.activeInHierarchy)
+                {
+                    if (GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money >= 50) //get money from buynsell script and check if player has more that 50
+                    {
+                        Debug.Log("e key was pressed"); //Debug
+                        Field.SetActive(true);          //Activate Children
+                        FieldHandler.SetActive(true);   //Activate Children
+                        GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money -= 50; //update money 
+                        GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().moneyText.text = GameObject.Find("NPC_Seller_Manager").GetComponent<BuynSellScript>().money.ToString(); //update text
+                    }
+                }
             }
         }
     }
