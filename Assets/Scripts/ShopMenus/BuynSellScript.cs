@@ -16,13 +16,16 @@ public class BuynSellScript : MonoBehaviour
 
     //Animal//
     public GameObject sheepPrefab;
+    public GameObject cowPrefab;
 
     //Variables
     private int carrot;
     private int corn;
     private int eggplant;
     private int sheep;
-    
+    private int cow;
+
+
     //private int tomato = Inventory.Instance.inventory[3].getInventoryAmount();
     //private int turnip = Inventory.Instance.inventory[4].getInventoryAmount();
 
@@ -112,18 +115,40 @@ public class BuynSellScript : MonoBehaviour
 
     public void BuySheep()
     {
-        if (money >= 12)
+        if (money >= 20)
         {
             //Updates Money
-            money -= 12; //Adjust via Subtracting $12
+            money -= 20; //Adjust via Subtracting $12
             Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
             moneyText.text = money.ToString(); //Set the text for UI
             
             //Updates Sheep Amount
             sheep += 1;
-            Inventory.Instance.inventory[3].setInventoryAmount(sheep);
+            //Inventory.Instance.inventory[3].setInventoryAmount(sheep);
             //sheepTXT.text = sheep.ToString();
             Instantiate(sheepPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            print("Not Enough Money");
+            //Debug.Log("Money: " + money);
+        }
+    }
+
+    public void BuyCow()
+    {
+        if (money >= 30)
+        {
+            //Updates Money
+            money -= 30; //Adjust via Subtracting $12
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            
+            //Updates Cow Amount
+            cow += 1;
+            //Inventory.Instance.inventory[3].setInventoryAmount(cow);
+            //sheepTxt.text = cow.ToString();
+            Instantiate(cowPrefab, transform.position, Quaternion.identity);
         }
         else
         {
