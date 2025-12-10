@@ -12,6 +12,7 @@ public class InventoryMenu : MonoBehaviour
 
     //Money_Text
     public TextMeshProUGUI moneyText;
+    public TextMeshProUGUI debtText;
 
     //Carrot's Amount Text
     public TextMeshProUGUI carrotAmountText;
@@ -60,6 +61,9 @@ public class InventoryMenu : MonoBehaviour
 
         //Grabs Current Amount of Money
         moneyText.text = "$" + (Inventory.Instance.inventory[5].getInventoryAmount()).ToString();
+
+        //Grabs Current Amount of Debt
+        debtText.text = "$" + (Inventory.Instance.inventory[6].getInventoryAmount()).ToString();
 
         //Grabs Current Amount for Carrots
         carrotAmountText.text = (Inventory.Instance.inventory[0].getInventoryAmount()).ToString();
