@@ -6,6 +6,10 @@ public class BuynSellScript : MonoBehaviour
     //Money//
     public TextMeshProUGUI moneyText;
     private int money;
+    public TextMeshProUGUI deptText;
+    private int dept;
+    private int quota = 0;
+    private int[] quotaAmount = {100, 150, 200, 250, 300};
 
     //Crops//
     //TextMesh
@@ -34,6 +38,7 @@ public class BuynSellScript : MonoBehaviour
     {   
         //Giving Variables their values
         money = Inventory.Instance.inventory[5].getInventoryAmount();
+        dept = Inventory.Instance.inventory[6].getInventoryAmount();
 
         carrot = Inventory.Instance.inventory[0].getInventoryAmount();
         corn = Inventory.Instance.inventory[1].getInventoryAmount();
@@ -41,13 +46,19 @@ public class BuynSellScript : MonoBehaviour
 
         //Setting Text to TextMesh Objects
         moneyText.text = money.ToString();
-        
+        deptText.text = dept.ToString();
+
         carrotTXT.text = carrot.ToString();
         cornTXT.text = corn.ToString();
         eggplantTXT.text = eggplant.ToString();
 
         Debug.Log("Carrot: " + carrot);
         Debug.Log("Money: " + money);
+    }
+
+    void Update()
+    {
+        deptText.text = quotaAmount[quota].ToString();
     }
 
     public void BuyCarrot()
@@ -64,12 +75,12 @@ public class BuynSellScript : MonoBehaviour
             Inventory.Instance.inventory[0].setInventoryAmount(carrot);
             carrotTXT.text = carrot.ToString();
 
-            Debug.Log("Money Amount: " + Inventory.Instance.inventory[5].getInventoryAmount()); //Test Code
+            print("Money Amount: " + Inventory.Instance.inventory[5].getInventoryAmount()); //Test Code
         }
         else
         {
             print("Not Enough Money");
-            //Debug.Log("Money: " + money);
+            //print("Money: " + money);
         }
     }
 
@@ -131,7 +142,7 @@ public class BuynSellScript : MonoBehaviour
         else
         {
             print("Not Enough Money");
-            //Debug.Log("Money: " + money);
+            //print("Money: " + money);
         }
     }
 
@@ -153,7 +164,7 @@ public class BuynSellScript : MonoBehaviour
         else
         {
             print("Not Enough Money");
-            //Debug.Log("Money: " + money);
+            //print("Money: " + money);
         }
     }
 
@@ -216,4 +227,33 @@ public class BuynSellScript : MonoBehaviour
             print("Not Enough Money");
         }
     } 
+
+    public void payQuota()
+    {
+        if (quota >= quotaAmount.Length)
+        {
+            deptText.text = "Dept has been paid";
+            return;
+        }
+
+        int currentQuota = quotaAmount[quota];
+
+        if (money >= currentQuota)
+        {
+            //Pay quota
+            money -= currentQuota;
+            dept += currentQuota;
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            Inventory.Instance.inventory[6].setInventoryAmount(dept); //Updating the Inventory with the new amount
+            deptText.text = dept.ToString(); //Set the text for UI
+
+            //Next quota
+            quota++;
+        }
+        else
+        {
+            print("Not Enough money to pay quota");
+        }
+    }
 }
