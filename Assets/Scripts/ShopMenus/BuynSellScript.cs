@@ -6,8 +6,8 @@ public class BuynSellScript : MonoBehaviour
     //Money//
     public TextMeshProUGUI moneyText;
     private int money;
-    public TextMeshProUGUI deptText;
-    private int dept;
+    public TextMeshProUGUI debtText;
+    private int debt;
     private int quota = 0;
     private int[] quotaAmount = {100, 150, 200, 250, 300};
 
@@ -38,7 +38,7 @@ public class BuynSellScript : MonoBehaviour
     {   
         //Giving Variables their values
         money = Inventory.Instance.inventory[5].getInventoryAmount();
-        dept = Inventory.Instance.inventory[6].getInventoryAmount();
+        debt = Inventory.Instance.inventory[6].getInventoryAmount();
 
         carrot = Inventory.Instance.inventory[0].getInventoryAmount();
         corn = Inventory.Instance.inventory[1].getInventoryAmount();
@@ -46,7 +46,7 @@ public class BuynSellScript : MonoBehaviour
 
         //Setting Text to TextMesh Objects
         moneyText.text = money.ToString();
-        deptText.text = dept.ToString();
+        debtText.text = debt.ToString();
 
         carrotTXT.text = carrot.ToString();
         cornTXT.text = corn.ToString();
@@ -58,7 +58,7 @@ public class BuynSellScript : MonoBehaviour
 
     void Update()
     {
-        deptText.text = quotaAmount[quota].ToString();
+        debtText.text = quotaAmount[quota].ToString();
     }
 
     public void BuyCarrot()
@@ -232,7 +232,7 @@ public class BuynSellScript : MonoBehaviour
     {
         if (quota >= quotaAmount.Length)
         {
-            deptText.text = "Dept has been paid";
+            debtText.text = "Debt has been paid";
             return;
         }
 
@@ -242,11 +242,11 @@ public class BuynSellScript : MonoBehaviour
         {
             //Pay quota
             money -= currentQuota;
-            dept += currentQuota;
+            debt += currentQuota;
             Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
             moneyText.text = money.ToString(); //Set the text for UI
-            Inventory.Instance.inventory[6].setInventoryAmount(dept); //Updating the Inventory with the new amount
-            deptText.text = dept.ToString(); //Set the text for UI
+            Inventory.Instance.inventory[6].setInventoryAmount(debt); //Updating the Inventory with the new amount
+            debtText.text = debt.ToString(); //Set the text for UI
 
             //Next quota
             quota++;
