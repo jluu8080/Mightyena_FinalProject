@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "Mightyena_FinalProject.sln"
+    "dotnet.defaultSolution": "Mightyena.sln"
 }
