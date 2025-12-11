@@ -3,6 +3,7 @@ using UnityEngine;
 public class ItemData : MonoBehaviour
 {
     public Item Money;
+    public Item Dept;
 
     private void Awake()
     {
@@ -10,6 +11,9 @@ public class ItemData : MonoBehaviour
         Money.itemName = "Money";
         Money.inventoryAmount = 100;
 
+        //Dept Item
+        Dept.itemName = "Dept";
+        Dept.inventoryAmount = -1000;
         //Rest of the values will be default to zero & false for isCrop
 
     }
