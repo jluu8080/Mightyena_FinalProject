@@ -12,7 +12,7 @@ public class ItemData : MonoBehaviour
         Money.inventoryAmount = 100;
 
         //Dept Item
-        Dept.itemName = "Dept";
+        Dept.itemName = "Debt";
         Dept.inventoryAmount = -1000;
         //Rest of the values will be default to zero & false for isCrop
 
