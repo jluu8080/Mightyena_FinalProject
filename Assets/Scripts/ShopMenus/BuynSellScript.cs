@@ -20,6 +20,11 @@ public class BuynSellScript : MonoBehaviour
         wheatAmount.text = wheat.ToString();
     }
 
+    void Update()
+    {
+        debtText.text = quotaAmount[quota].ToString();
+    }
+
     public void BuyCarrot()
     {
         if (money >= 12)
@@ -65,6 +70,50 @@ public class BuynSellScript : MonoBehaviour
         else
         {
             print("Not Enough Money");
+        }
+    }
+
+    public void BuySheep()
+    {
+        if (money >= 20)
+        {
+            //Updates Money
+            money -= 20; //Adjust via Subtracting $12
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            
+            //Updates Sheep Amount
+            sheep += 1;
+            //Inventory.Instance.inventory[3].setInventoryAmount(sheep);
+            //sheepTXT.text = sheep.ToString();
+            Instantiate(sheepPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            print("Not Enough Money");
+            //print("Money: " + money);
+        }
+    }
+
+    public void BuyCow()
+    {
+        if (money >= 30)
+        {
+            //Updates Money
+            money -= 30; //Adjust via Subtracting $12
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            
+            //Updates Cow Amount
+            cow += 1;
+            //Inventory.Instance.inventory[3].setInventoryAmount(cow);
+            //sheepTxt.text = cow.ToString();
+            Instantiate(cowPrefab, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            print("Not Enough Money");
+            //print("Money: " + money);
         }
     }
 
@@ -115,4 +164,33 @@ public class BuynSellScript : MonoBehaviour
             print("Not Enough Money");
         }
     } 
+
+    public void payQuota()
+    {
+        if (quota >= quotaAmount.Length)
+        {
+            debtText.text = "Debt has been paid";
+            return;
+        }
+
+        int currentQuota = quotaAmount[quota];
+
+        if (money >= currentQuota)
+        {
+            //Pay quota
+            money -= currentQuota;
+            debt += currentQuota;
+            Inventory.Instance.inventory[5].setInventoryAmount(money); //Updating the Inventory with the new amount
+            moneyText.text = money.ToString(); //Set the text for UI
+            Inventory.Instance.inventory[6].setInventoryAmount(debt); //Updating the Inventory with the new amount
+            debtText.text = debt.ToString(); //Set the text for UI
+
+            //Next quota
+            quota++;
+        }
+        else
+        {
+            print("Not Enough money to pay quota");
+        }
+    }
 }

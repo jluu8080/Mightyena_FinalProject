@@ -33,6 +33,7 @@ public class Inventory : MonoBehaviour
 
         //Items
         inventory.Add(ID.Money);//Index 5
+        inventory.Add(ID.Dept);//Index 6
     }
     /*
     // Update is called once per frame
